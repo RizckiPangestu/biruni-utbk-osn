@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biruni — UTBK &amp; Olimpiade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HALAMAN LOGIN & DAFTAR -->
+  <section id="login-view" class="login-screen">
+    <div class="login-left">
+      <div class="brand-logo-lg">BIRUNI</div>
+      <h1>Belajar Terarah untuk UTBK &amp; Olimpiade</h1>
+      <p>
+        Latihan tryout terukur, video pembelajaran konsep, dan pendampingan les privat
+        dalam satu platform belajar.
+      </p>
+      <div class="login-highlights">
+        <span>✓ Simulasi Tryout Runut per Subtes</span>
+        <span>✓ Video Materi UTBK &amp; Olimpiade</span>
+        <span>✓ Sesi Les Privat</span>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <div class="login-card">
+        <h2>Selamat Datang Kembali!</h2>
+        <p class="login-sub">Masuk ke akun Biruni untuk mulai belajar.</p>
+
+        <form id="login-form" class="login-form">
+          <label for="login-email">Email</label>
+          <input
+            id="login-email"
+            type="email"
+            placeholder="nama@email.com"
+            value="siswa.biruni@example.com"
+            required
+          />
+
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            placeholder="••••••••"
+            value="123456"
+            required
+          />
+
+          <button type="submit" class="btn-primary btn-full">Masuk</button>
+        </form>
+
+        <form id="register-form" class="login-form hidden">
+          <label for="reg-nama">Nama Lengkap</label>
+          <input id="reg-nama" type="text" placeholder="Contoh: Nadia Putri" required />
+
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" placeholder="nama@email.com" required />
+
+          <label for="reg-password">Password</label>
+          <input
+            id="reg-password"
+            type="password"
+            placeholder="Minimal 6 karakter"
+            minlength="6"
+            required
+          />
+
+          <button type="submit" class="btn-primary btn-full">Buat Akun Biruni</button>
+          <p id="reg-pesan" class="login-pesan hidden"></p>
+        </form>
+
+        <button id="btn-demo-login" type="button" class="btn-secondary btn-full mt-10">
+          Masuk Cepat Mode Siswa
+        </button>
+
+        <div class="login-switch">
+          <span id="switch-text">Belum punya akun?</span>
+          <button id="btn-toggle-register" class="link-btn" type="button">Daftar Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHELL UTAMA SETELAH LOGIN -->
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-logo">BIRUNI</span>
+        <nav class="main-nav">
+          <button class="nav-link active" data-page="beranda" type="button">Beranda</button>
+          <button class="nav-link" data-page="belajar" type="button">Mulai Belajar</button>
+          <button class="nav-link" data-page="paket" type="button">Paket Belajar Saya</button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <span id="user-badge" class="user-badge">Siswa Biruni</span>
+        <button id="btn-logout" class="btn-finish" type="button">Keluar</button>
+      </div>
+    </header>
+
+    <!-- HALAMAN BERANDA -->
+    <main id="page-beranda" class="page-container">
+      <section class="hero-banner">
+        <div class="hero-content">
+          <span class="hero-tag">FOKUS PROGRAM: UTBK &amp; OLIMPIADE</span>
+          <h2>Siap Hadapi UTBK dan Kompetisi Olimpiade</h2>
+          <p>
+            Pilih jalur latihan tryout, tonton video pembahasan konsep, atau ajukan sesi
+            les privat sesuai kebutuhan belajarmu.
+          </p>
+          <div class="hero-actions">
+            <button id="hero-ke-belajar" class="btn-light" type="button">Mulai Belajar Sekarang</button>
+            <button id="hero-ke-privat" class="btn-outline-light" type="button">Ajukan Les Privat</button>
+          </div>
+        </div>
+
+        <div class="hero-fitur-grid">
+          <div class="fitur-mini-card" data-jump="tryout">
+            <strong>Tryout UTBK &amp; OSN</strong>
+            <span>Simulasi runut &amp; pembahasan</span>
+          </div>
+          <div class="fitur-mini-card" data-jump="video">
+            <strong>Video Pembelajaran</strong>
+            <span>Materi konsep bertahap</span>
+          </div>
+          <div class="fitur-mini-card" data-jump="privat">
+            <strong>Les Privat</strong>
+            <span>Bimbingan intensif 1-on-1</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <h3>Rekomendasi Program UTBK &amp; Olimpiade</h3>
+          <div class="filter-pills">
+            <button class="filter-btn active" data-filter="SEMUA" type="button">Semua</button>
+            <button class="filter-btn" data-filter="UTBK" type="button">UTBK</button>
+            <button class="filter-btn" data-filter="OLIMPIADE" type="button">Olimpiade</button>
+          </div>
+        </div>
+        <div id="beranda-katalog" class="katalog-grid"></div>
+      </section>
+    </main>
+
+    <!-- HALAMAN MULAI BELAJAR -->
+    <main id="page-belajar" class="page-container hidden">
+      <div class="card belajar-header-card">
+        <div>
+          <h2>Mulai Belajar</h2>
+          <p class="muted">Pilih mode belajar: kerjakan Tryout, tonton Video Materi, atau atur Les Privat.</p>
+        </div>
+        <div class="mode-tabs">
+          <button class="mode-tab-btn active" data-mode="tryout" type="button">Tryout</button>
+          <button class="mode-tab-btn" data-mode="video" type="button">Video Pembelajaran</button>
+          <button class="mode-tab-btn" data-mode="privat" type="button">Les Privat</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: DAFTAR TRYOUT -->
+      <section id="mode-tryout" class="mode-panel">
+        <div id="daftar-paket-tryout" class="katalog-grid"></div>
+      </section>
+
+      <!-- TAB 2: VIDEO PEMBELAJARAN -->
+      <section id="mode-video" class="mode-panel hidden">
+        <div class="video-layout">
+          <div class="card video-player-card">
+            <span id="video-kategori-badge" class="subtes-badge">UTBK</span>
+            <h3 id="video-judul">Pilih video pembelajaran</h3>
+            <div id="video-frame-wrap" class="video-frame-wrap">
+              <p class="muted">Klik salah satu daftar video di samping untuk mulai menonton.</p>
+            </div>
+            <p id="video-deskripsi" class="mt-12"></p>
+          </div>
+
+          <div class="card video-list-card">
+            <h3>Daftar Video (UTBK &amp; Olimpiade)</h3>
+            <div id="video-playlist" class="video-playlist"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LES PRIVAT -->
+      <section id="mode-privat" class="mode-panel hidden">
+        <div class="privat-grid">
+          <form id="privat-form" class="card privat-form">
+            <h3>Form Pengajuan Les Privat</h3>
+            <p class="muted">Atur sesi bimbingan privat untuk persiapan UTBK maupun Olimpiade.</p>
+
+            <label for="privat-program">Program</label>
+            <select id="privat-program">
+              <option value="UTBK">UTBK (PU, PPU, PBM, PK, LBI, LBE, PM)</option>
+              <option value="OLIMPIADE">Olimpiade (Matematika / Sains)</option>
+            </select>
+
+            <label for="privat-topik">Fokus Materi / Subtes</label>
+            <input
+              id="privat-topik"
+              type="text"
+              placeholder="Contoh: Penalaran Matematika / Kombinatorika"
+              required
+            />
+
+            <label for="privat-jadwal">Rencana Jadwal &amp; Mode</label>
+            <input
+              id="privat-jadwal"
+              type="text"
+              placeholder="Contoh: Sabtu 10.00 WIB (Online / Tatap Muka)"
+              required
+            />
+
+            <label for="privat-catatan">Catatan Tambahan</label>
+            <textarea
+              id="privat-catatan"
+              rows="3"
+              placeholder="Ceritakan target atau topik yang ingin diperdalam..."
+            ></textarea>
+
+            <button type="submit" class="btn-primary mt-12">Simpan Pengajuan Les Privat</button>
+          </form>
+
+          <div class="card">
+            <h3>Ringkasan Pengajuan Privat</h3>
+            <div id="privat-daftar" class="privat-daftar">
+              <p class="muted">Belum ada pengajuan les privat yang dicatat.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- HALAMAN PAKET BELAJAR SAYA -->
+    <main id="page-paket" class="page-container hidden">
+      <div class="card">
+        <h2>Paket Belajar Saya</h2>
+        <p class="muted">Paket aktif untuk jalur UTBK &amp; Olimpiade serta progres latihanmu.</p>
+        <div id="paket-saya-list" class="katalog-grid mt-12"></div>
+      </div>
+    </main>
+
+    <!-- HALAMAN RUANG TRYOUT (RUNUT PER SUBTES) -->
+    <main id="page-tryout-ruang" class="page-container hidden">
+      <div class="card tryout-top-bar">
+        <div class="tryout-top-left">
+          <button id="btn-kembali-belajar" class="btn-secondary" type="button">← Kembali</button>
+          <span id="paket-label" class="paket-badge">PKT-01</span>
+        </div>
+        <div class="tryout-top-right">
+          <div id="timer" class="timer-box">00:30:00</div>
+          <button id="btn-selesai" class="btn-primary" type="button">Selesaikan</button>
+        </div>
+      </div>
+
+      <div id="tryout-view" class="tryout-stack">
+        <div id="subtes-bar" class="card subtes-bar">
+          <div class="subtes-bar-info">
+            <span id="subtes-urutan-badge" class="subtes-badge">Sesi 1</span>
+            <strong id="subtes-judul-aktif">PU — Penalaran Umum</strong>
+            <span id="subtes-ket" class="subtes-ket">0 soal</span>
+          </div>
+          <div class="subtes-right-group">
+            <div id="subtes-tabs" class="subtes-tabs"></div>
+            <button id="btn-next-subtes" class="btn-secondary btn-sm" type="button">
+              Lanjut Subtes →
+            </button>
+          </div>
+        </div>
+
+        <section class="workspace-grid">
+          <aside id="konteks-panel" class="card konteks-panel">
+            <div class="panel-tag">Konteks / Bacaan</div>
+            <h2 id="konteks-judul">Soal Mandiri</h2>
+            <p id="konteks-isi" class="konteks-text">
+              Soal ini tidak memerlukan teks bacaan atau stimulus bersama.
+            </p>
+          </aside>
+
+          <article class="card soal-panel">
+            <div class="soal-meta">
+              <span id="nomor-badge" class="nomor-badge">Soal 1</span>
+              <span id="subtes-badge" class="subtes-badge">PU</span>
+              <span id="topik-label" class="topik-label">Silogisme</span>
+            </div>
+
+            <p id="pertanyaan-teks" class="pertanyaan-teks">Memuat soal...</p>
+            <img id="soal-gambar" class="soal-gambar hidden" alt="Ilustrasi Soal" />
+
+            <div id="opsi-list" class="opsi-list"></div>
+
+            <div class="aksi-bar">
+              <button id="btn-prev" class="btn-secondary" type="button">Sebelumnya</button>
+              <button id="btn-ragu" class="btn-ragu" type="button">Ragu-Ragu</button>
+              <button id="btn-next" class="btn-primary" type="button">Berikutnya</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="card nav-panel">
+          <div class="nav-header">
+            <strong>Navigasi Nomor Soal</strong>
+            <div class="legend">
+              <span><i class="dot dot-answered"></i> Terjawab</span>
+              <span><i class="dot dot-ragu"></i> Ragu-Ragu</span>
+              <span><i class="dot dot-active"></i> Aktif</span>
+              <span><i class="dot dot-empty"></i> Kosong</span>
+            </div>
+          </div>
+          <div id="nomor-grid" class="nomor-grid"></div>
+        </section>
+      </div>
+
+      <section id="hasil-view" class="hasil-container hidden">
+        <div class="card hasil-ringkasan">
+          <div class="panel-tag">Rekap Hasil Tryout</div>
+          <h2>Ringkasan Nilai — Biruni</h2>
+          <div class="skor-grid">
+            <div class="skor-box">
+              <span>Skor Akurasi</span>
+              <strong id="skor-persen">0%</strong>
+            </div>
+            <div class="skor-box">
+              <span>Jawaban Benar</span>
+              <strong id="jumlah-benar">0 / 0</strong>
+            </div>
+            <div class="skor-box">
+              <span>Soal Terjawab</span>
+              <strong id="jumlah-terjawab">0 / 0</strong>
+            </div>
+          </div>
+          <button id="btn-ulang" class="btn-primary" type="button">Kerjakan Ulang</button>
+        </div>
+
+        <div id="pembahasan-list" class="pembahasan-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <script src="data-soal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
